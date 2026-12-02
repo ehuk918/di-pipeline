@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9월 신규 고객 재구매</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<style>
+:root {
+  --bg: #f6f7f9; --card: #ffffff; --ink: #1d2330; --muted: #677084; --line: #e3e6ec;
+  --accent: #c2410c; --accent-soft: #fff1e8; --base: #4c72b0; --base-soft: #c9d6ec;
+  --gap: 16px; --radius: 10px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--ink); line-height: 1.55; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 24px 16px 40px; }
+header { margin-bottom: var(--gap); }
+header .q { font-size: 14px; color: var(--muted); }
+header h1 { font-size: 22px; margin-top: 4px; }
+
+.answer { background: var(--card); border-left: 6px solid var(--accent); border-radius: var(--radius);
+  padding: 22px 24px; margin-bottom: var(--gap); box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.answer .tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent);
+  background: var(--accent-soft); padding: 2px 10px; border-radius: 99px; margin-bottom: 10px; }
+.answer h2 { font-size: 24px; line-height: 1.35; margin-bottom: 10px; }
+.answer h2 em { font-style: normal; color: var(--accent); }
+.answer p { font-size: 15px; }
+.answer p + p { margin-top: 6px; }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--gap); margin-bottom: var(--gap); }
+.kpi { background: var(--card); border-radius: var(--radius); padding: 18px 20px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.kpi .label { font-size: 13px; color: var(--muted); }
+.kpi .value { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 2px 0; }
+.kpi .sub { font-size: 13px; color: var(--muted); }
+.kpi.hot .value { color: var(--accent); }
+
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--gap); margin-bottom: var(--gap); }
+.card { background: var(--card); border-radius: var(--radius); padding: 18px 20px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.card h3 { font-size: 15px; margin-bottom: 4px; }
+.card .note { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.chart-box { position: relative; height: 260px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+th { font-size: 12px; color: var(--muted); font-weight: 600; }
+tr.hot td { color: var(--accent); font-weight: 700; }
+
+.bottom { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--gap); }
+ul { padding-left: 18px; font-size: 14px; }
+li + li { margin-top: 6px; }
+footer { margin-top: 20px; font-size: 12px; color: var(--muted); }
+@media print { body { background: #fff; } .card, .kpi, .answer { box-shadow: none; border: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="q">마케팅팀장 질문 · "9월에 처음 구매한 고객들이 8월 고객보다 재구매를 덜 한다고 들었어요. 정말인가요? 왜 그런가요?"</div>
+    <h1>모두마켓 9월 신규 고객 30일 재구매 분석</h1>
+  </header>
+
+  <section class="answer">
+    <span class="tag">답</span>
+    <h2>사실입니다. 9월 신규 고객 재구매율은 <em>16.7%</em>로 8월(26.8%)보다 10.1%p 낮습니다.</h2>
+    <p><strong>원인:</strong> FALL_FIRST 쿠폰으로 들어온 소셜 광고 고객(9월 신규의 58%)의 재구매율이 <strong>8.6%</strong>에 그쳤습니다.
+      이들을 빼면 9월 재구매율은 <strong>27.8%</strong>로 8월보다 오히려 높습니다.</p>
+    <p>기존 고객층이 나빠진 것이 아니라, 재구매를 원래 잘 하지 않는 고객이 크게 늘어 평균이 내려갔습니다.</p>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi hot"><div class="label">9월 신규 고객 30일 재구매율</div><div class="value">16.7%</div><div class="sub">8월 26.8% 대비 −10.1%p</div></div>
+    <div class="kpi hot"><div class="label">FALL_FIRST 첫 주문 고객 재구매율</div><div class="value">8.6%</div><div class="sub">1,058명 중 91명</div></div>
+    <div class="kpi"><div class="label">FALL_FIRST 제외 9월 재구매율</div><div class="value">27.8%</div><div class="sub">777명 · 8월(26.8%)보다 높음</div></div>
+    <div class="kpi"><div class="label">신규 중 소셜 광고 고객 비중</div><div class="value">64%</div><div class="sub">8월 13% → 9월 64%</div></div>
+  </section>
+
+  <section class="charts">
+    <div class="card">
+      <h3>코호트별 30일 재구매율</h3>
+      <div class="note">6~8월은 24~27%로 안정적이다가 9월만 떨어졌다</div>
+      <div class="chart-box"><canvas id="c-cohort"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>9월 신규 고객 구성과 재구매</h3>
+      <div class="note">신규 고객은 2.2배로 늘었지만 늘어난 쪽은 대부분 쿠폰 고객</div>
+      <div class="chart-box"><canvas id="c-mix"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>소셜 광고 고객 vs 그 외, 재구매율</h3>
+      <div class="note">소셜 광고 고객은 캠페인 전에도 재구매가 낮았다 (6~8월은 월 100명 남짓이라 흔들림이 큼)</div>
+      <div class="chart-box"><canvas id="c-social"></canvas></div>
+    </div>
+  </section>
+
+  <section class="charts">
+    <div class="card" style="grid-column: 1 / -1;">
+      <h3>어디서 멈추나 — 첫 구매 후 30일 행동 단계</h3>
+      <div class="note">쿠폰 고객은 다시 오는 사람이 적고, 와서 상품을 봐도 장바구니에 덜 담는다 (본 사람 중 담은 비율: 쿠폰 59% vs 쿠폰 아님 87%). 장바구니 이후 결제까지는 모두 대부분 이어진다.</div>
+      <div class="chart-box" style="height: 300px;"><canvas id="c-funnel"></canvas></div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="card">
+      <h3>원인이 아닌 것 (가설 배제)</h3>
+      <div class="note">다른 설명이 맞는지 확인하고 지웠다</div>
+      <table>
+        <thead><tr><th>가설</th><th>결과</th></tr></thead>
+        <tbody>
+          <tr><td>첫 주문 금액이 작아서?</td><td>아님 · 금액과 관계없이 6~10%</td></tr>
+          <tr><td>첫 구매 카테고리가 달라서?</td><td>아님 · 비중 비슷, 모든 카테고리에서 5~12%</td></tr>
+          <tr><td>특정 지역에 몰려서?</td><td>아님 · 지역 비중 11~15%로 고름</td></tr>
+          <tr><td>가입하자마자 사서?</td><td>아님 · 가입→첫 주문 38~43시간으로 비슷</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>가입 유입 경로별 30일 재구매율</h3>
+      <div class="note">소셜 광고만 8월보다 떨어지고, 고객 수는 10배 넘게 늘었다</div>
+      <table>
+        <thead><tr><th>유입 경로</th><th>8월 고객</th><th>8월 재구매율</th><th>9월 고객</th><th>9월 재구매율</th></tr></thead>
+        <tbody>
+          <tr><td>organic</td><td>397</td><td>27.5%</td><td>352</td><td>28.7%</td></tr>
+          <tr><td>referral</td><td>80</td><td>33.8%</td><td>85</td><td>37.6%</td></tr>
+          <tr><td>search_ad</td><td>237</td><td>27.8%</td><td>223</td><td>31.4%</td></tr>
+          <tr class="hot"><td>social_ad</td><td>110</td><td>17.3%</td><td>1,175</td><td>8.9%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>한계</h3>
+      <ul>
+        <li>9월 소셜 광고 고객의 90%가 쿠폰을 써서, 쿠폰 효과와 소셜 광고 유입 효과를 완전히 나눌 수 없습니다. 쿠폰 없이 온 9월 소셜 광고 고객(117명)도 11.1%로 낮습니다.</li>
+        <li>쿠폰 고객이 상품을 보고도 장바구니에 담지 않는 <strong>이유</strong>(쿠폰 없는 가격이 부담인지 등)는 데이터로 알 수 없습니다.</li>
+        <li>9월 코호트는 60일 관찰이 끝나지 않아 30일 이후 재구매는 비교하지 못했습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    기준: input/context.md 공식 정의 — 고객 = member_id · 유효 주문 = 취소·C 전표·상쇄된 원 주문 제외 · 30일 재구매 = 첫 유효 주문 후 30일 이내 유효 주문 1건 이상 · 10월 코호트는 30일 관찰 미완료로 제외.
+    데이터 기간 2026-06-01 ~ 2026-10-31. 분석 코드 analysis/repurchase_cohort.py, 상세 outputs/answer.md
+  </footer>
+</div>
+
+<script>
+const D = {
+  cohort: { labels: ["6월", "7월", "8월", "9월"], rate: [24.4, 26.4, 26.8, 16.7], n: [648, 830, 824, 1835] },
+  mix: { labels: ["8월 신규", "9월 신규"], nonFF: [824, 777], ff: [0, 1058], nonFFRate: [26.8, 27.8], ffRate: [null, 8.6] },
+  social: { labels: ["6월", "7월", "8월", "9월"], other: [26.8, 29.9, 28.3, 30.8], social: [11.0, 3.6, 17.3, 8.9],
+            otherN: [548, 720, 714, 660], socialN: [100, 110, 110, 1175] },
+  funnel: { labels: ["다시 방문", "상품 보기", "장바구니", "결제 시작", "구매"],
+    aug: [40.4, 36.0, 29.9, 28.5, 27.7], sepNon: [40.8, 35.8, 31.0, 29.6, 28.7], sepFF: [25.6, 20.4, 12.1, 10.2, 9.2] }
+};
+const ACCENT = "#c2410c", BASE = "#4c72b0", BASE_SOFT = "#c9d6ec", MUTED = "#677084";
+Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+Chart.defaults.color = MUTED;
+const pct = v => v == null ? "" : v.toFixed(1) + "%";
+const num = v => v.toLocaleString("ko-KR");
+
+new Chart(document.getElementById("c-cohort"), {
+  type: "bar",
+  data: { labels: D.cohort.labels, datasets: [{ label: "30일 재구매율", data: D.cohort.rate,
+    backgroundColor: D.cohort.rate.map((_, i) => i === 3 ? ACCENT : BASE_SOFT), borderRadius: 4 }] },
+  options: { responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: c => `${pct(c.parsed.y)} (신규 ${num(D.cohort.n[c.dataIndex])}명)` } } },
+    scales: { y: { beginAtZero: true, max: 35, ticks: { callback: v => v + "%" } }, x: { grid: { display: false } } } }
+});
+
+new Chart(document.getElementById("c-mix"), {
+  type: "bar",
+  data: { labels: D.mix.labels, datasets: [
+    { label: "FALL_FIRST 아님", data: D.mix.nonFF, backgroundColor: BASE, borderRadius: 4 },
+    { label: "FALL_FIRST 첫 주문", data: D.mix.ff, backgroundColor: ACCENT, borderRadius: 4 } ] },
+  options: { responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: "top", labels: { usePointStyle: true } },
+      tooltip: { callbacks: { label: c => {
+        const r = c.datasetIndex === 0 ? D.mix.nonFFRate[c.dataIndex] : D.mix.ffRate[c.dataIndex];
+        return `${c.dataset.label}: ${num(c.parsed.y)}명` + (r != null && c.parsed.y ? ` · 재구매율 ${pct(r)}` : "");
+      } } } },
+    scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, beginAtZero: true, ticks: { callback: v => num(v) + "명" } } } }
+});
+
+new Chart(document.getElementById("c-social"), {
+  type: "line",
+  data: { labels: D.social.labels, datasets: [
+    { label: "소셜 광고 외", data: D.social.other, borderColor: BASE, backgroundColor: BASE, tension: .25, pointRadius: 4 },
+    { label: "소셜 광고", data: D.social.social, borderColor: ACCENT, backgroundColor: ACCENT, tension: .25, pointRadius: 4 } ] },
+  options: { responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+    plugins: { legend: { position: "top", labels: { usePointStyle: true } },
+      tooltip: { callbacks: { label: c => {
+        const n = c.datasetIndex === 0 ? D.social.otherN[c.dataIndex] : D.social.socialN[c.dataIndex];
+        return `${c.dataset.label}: ${pct(c.parsed.y)} (${num(n)}명)`;
+      } } } },
+    scales: { y: { beginAtZero: true, max: 35, ticks: { callback: v => v + "%" } }, x: { grid: { display: false } } } }
+});
+
+new Chart(document.getElementById("c-funnel"), {
+  type: "bar",
+  data: { labels: D.funnel.labels, datasets: [
+    { label: "8월 고객", data: D.funnel.aug, backgroundColor: BASE_SOFT, borderRadius: 4 },
+    { label: "9월 FALL_FIRST 아님", data: D.funnel.sepNon, backgroundColor: BASE, borderRadius: 4 },
+    { label: "9월 FALL_FIRST", data: D.funnel.sepFF, backgroundColor: ACCENT, borderRadius: 4 } ] },
+  options: { responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: "top", labels: { usePointStyle: true } },
+      tooltip: { callbacks: { label: c => `${c.dataset.label}: ${pct(c.parsed.y)}` } } },
+    scales: { y: { beginAtZero: true, max: 45, ticks: { callback: v => v + "%" } }, x: { grid: { display: false } } } }
+});
+</script>
+</body>
+</html>
